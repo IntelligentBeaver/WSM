@@ -22,10 +22,15 @@ The patches retain QEMU's GPL licensing. The baseline sources and patches are
 required to reproduce this QEMU binary; they do not change the macOS disk.
 
 Also linked into this QEMU (reims-vgpu's library, built by cargo xtask dist):
-metal2vulkan-vk-incomplete.patch, applied to steelbrain/metal2vulkan at
-0b0ac58eb0f69ed3b37007fbdf3b135a46f90699 (vkEnumeratePhysicalDevices taking VK_INCOMPLETE
-from the count query: hybrid AMD + NVIDIA laptops, WSM issue #161), used by the build through
-reims-vgpu-use-patched-metal2vulkan.patch (a Cargo [patch] to that local copy).
+Apply these patches to steelbrain/metal2vulkan at
+0b0ac58eb0f69ed3b37007fbdf3b135a46f90699, in order:
+metal2vulkan-vk-incomplete.patch (vkEnumeratePhysicalDevices taking VK_INCOMPLETE
+  from the count query: hybrid AMD + NVIDIA laptops, WSM issue #161).
+metal2vulkan-radeon-address-carry.patch (upstream metal2vulkan PR #22: use an
+  explicit unsigned carry for biased shader buffer addresses on Windows Radeon).
+  https://github.com/steelbrain/metal2vulkan/pull/22
+Use that local copy through reims-vgpu-use-patched-metal2vulkan.patch (a Cargo
+[patch]) and rebuild the Reims library and QEMU so the fix ships in the binary.
 
 reims-ctl (cargo install from reims-vgpu 3731afd): reims-ctl-windows-arm64-tcg.patch
 (Windows on arm64 runs the x86-64 guest on TCG; REIMS_ACCEL=tcg asks for TCG anywhere).
